@@ -74,12 +74,12 @@ export async function generateImage(request: FirebaseRequest<UnifiedAIImageReque
     // Prepare request payload for fal.ai - model-specific format
     const payload = isNanoBanana ? {
       prompt: data.prompt,
-      image_urls: base64DataUrls, // nano-banana uses array format
+      image_urls: base64DataUrls, // nanobanana uses array format
       output_format: 'jpeg',
       num_images: 1,
     } : {
       prompt: data.prompt,
-      image_url: base64DataUrls[0], // other models use single format
+      image_urls: base64DataUrls, // other models now use array format too
       output_format: 'jpeg',
       num_images: 1,
     };

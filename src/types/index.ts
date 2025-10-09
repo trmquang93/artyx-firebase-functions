@@ -52,6 +52,14 @@ export interface RunPodImageRequest {
   seed?: number;
 }
 
+// FLUX.1 Kontext-dev specific interface (based on actual FLUX API)
+export interface FluxImageRequest extends UnifiedAIImageRequest {
+  model: 'edit' | 'generate' | 'health';  // Actual FLUX task types
+  height?: number;                         // For generate tasks (default: 1024)
+  width?: number;                          // For generate tasks (default: 1024)
+  imageData?: string;                      // For edit tasks (base64)
+}
+
 // Usage tracking interfaces
 export interface UsageData {
   count: number;
@@ -84,7 +92,7 @@ export interface FirebaseResponse<T = any> {
 export interface AnalyticsEvent {
   userId: string;
   timestamp: Date;
-  type: 'image_generation' | 'runpod_processing';
+  type: 'image_generation' | 'runpod_processing' | 'flux_processing';
 }
 
 export interface ImageGenerationEvent extends AnalyticsEvent {
@@ -96,4 +104,11 @@ export interface RunPodProcessingEvent extends AnalyticsEvent {
   task: string;
   executionTime: number;
   type: 'runpod_processing';
+}
+
+export interface FluxProcessingEvent extends AnalyticsEvent {
+  task: string;
+  executionTime: number;
+  model: 'FLUX.1-Kontext-dev';
+  type: 'flux_processing';
 }

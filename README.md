@@ -16,7 +16,7 @@ Secure API proxy for the Artyx iOS app, providing rate-limited access to fal.ai 
 Generates images using fal.ai API with the provided model, prompt, and reference image.
 
 **Parameters:**
-- `model` (string): fal.ai model endpoint (e.g., "fal-ai/flux-pro/kontext")
+- `model` (string): fal.ai model endpoint (e.g., "fal-ai/nano-banana/edit")
 - `prompt` (string): Text prompt for image generation
 - `image_url` (string): URL of reference image
 

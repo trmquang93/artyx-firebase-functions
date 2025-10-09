@@ -4,6 +4,7 @@ import * as admin from 'firebase-admin';
 // Import services
 import { generateImage as falGenerateImage } from './services/falAiService';
 import { processImageWithRunPod as runpodProcess, getRunPodStatus as runpodStatus } from './services/runPodService';
+import { processImageWithFlux as fluxProcess, getFluxStatus as fluxStatus } from './services/fluxService';
 import { getUserCurrentUsage } from './services/usageService';
 
 // Import configuration
@@ -100,4 +101,28 @@ export const getUserUsage = onCall(
       throw new Error('Failed to get usage');
     }
   }
+);
+
+/**
+ * Process image using FLUX.1 Kontext-dev with advanced text-based editing
+ */
+export const processImageWithFlux = onCall(
+  {
+    region: FUNCTION_CONFIG.region,
+    memory: FUNCTION_CONFIG.memory,
+    timeoutSeconds: FUNCTION_CONFIG.timeoutSeconds,
+    secrets: [RUNPOD_API_KEY],
+  },
+  fluxProcess
+);
+
+/**
+ * Get FLUX service health and user limits
+ */
+export const getFluxStatus = onCall(
+  {
+    region: FUNCTION_CONFIG.region,
+    secrets: [RUNPOD_API_KEY],
+  },
+  fluxStatus
 );

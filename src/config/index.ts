@@ -6,7 +6,10 @@ export const FAL_AI_BASE_URL = 'https://fal.run';
 
 // RunPod API configuration using secrets - UPDATED ENDPOINT
 export const RUNPOD_API_KEY = defineSecret('RUNPOD_API_KEY');
-export const RUNPOD_BASE_URL = 'https://api.runpod.ai/v2/jfv3n4ua4haq2y'; // Updated from jxeyck5w71jw8o
+export const RUNPOD_BASE_URL = 'https://api.runpod.ai/v2/jfv3n4ua4haq2y'; // Qwen image processing endpoint
+
+// FLUX.1 Kontext-dev API configuration using same RunPod API key
+export const FLUX_BASE_URL = 'https://api.runpod.ai/v2/sf38w3d4v2ce9k'; // FLUX.1 Kontext-dev endpoint
 
 // Rate limiting configuration
 export const RATE_LIMITS = {
